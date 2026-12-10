@@ -33,14 +33,6 @@ def _boost_priority() -> None:
     except Exception:
         log.info("could not raise priority", exc_info=True)
 
-
-def main() -> int:
-    _boost_priority()
-    from PySide6 import QtCore, QtGui, QtWidgets
-    QtCore.QLoggingCategory.setFilterRules("qt.qpa.*=false")
-    QtGui.QSurfaceFormat.setDefaultFormat(_gl_format(QtGui))
-
-
 def _gl_format(QtGui):
     f = QtGui.QSurfaceFormat()
     f.setSwapInterval(1)
